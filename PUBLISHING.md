@@ -6,7 +6,7 @@
 
 - **主库 GitHub**：https://github.com/duskykitecn/interactive-questionnaire ——唯一的开发源头，承担 CI（自动打包）、Releases（分发 `.skill` / `.zip`）、Issue 与 PR。
 - **镜像 Gitee**：https://gitee.com/duskykite/interactive-questionnaire
-- **镜像 CNB**：https://cnb.cool/DuskyKite/interactive-questionnaire
+- **镜像 CNB**：https://cnb.cool/duskykite/interactive-questionnaire
 - 同步策略：Gitee 由 GitHub Actions 推送（`GITEE_SYNC_ENABLED`）；CNB 由 `.cnb.yml` git-sync 定时拉取。同一镜像不要推、拉两套同时开。**不在镜像仓库上直接提交**，镜像更新以覆盖为准。
 
 > 若日后想改以 CNB 为主库开发：把「打标签自动发版」从 GitHub Actions 迁到 `.cnb.yml`（tag 触发流水线执行 `scripts/package.py`），同步方向反转即可，其余流程不变。
@@ -43,11 +43,11 @@ Gitee 官方「仓库镜像管理」选不到 GitHub **组织仓**（只能选�
 
 GitHub 主库 → CNB 镜像，用官方 [git-sync](https://cnb.cool/cnb/plugins/tencentcom/git-sync) **拉取模式**（配置已在本仓库 `.cnb.yml`）。不要再打开 GitHub Actions 的 `CNB_SYNC_ENABLED`，两套会对着推。
 
-**首次把代码灌进 CNB**（仓必须建在组织下，例如 `DuskyKite/interactive-questionnaire`）：
+**首次把代码灌进 CNB**（仓必须建在组织下，例如 `duskykite/interactive-questionnaire`）：
 
 ```bash
 # 在 CNB 网页建空仓后，本机推一次完整镜像。用户名固定 cnb，密码用 CNB 访问令牌（只在终端输入，不要贴进对话）。
-git push --mirror https://cnb.cool/DuskyKite/interactive-questionnaire.git
+git push --mirror https://cnb.cool/duskykite/interactive-questionnaire.git
 ```
 
 **打开定时同步**：
@@ -58,7 +58,7 @@ git push --mirror https://cnb.cool/DuskyKite/interactive-questionnaire.git
 
 **日常**：主库 `git push` 之后最多等一个 crontab 周期；发版打了 `v*` 标签也会被 `push_tags` 拉过去。GitHub Release 附件不会出现在 CNB。国内下载走 `static.duskykite.com.cn`，见下文「静态托管」。
 
-密钥不写进 `.cnb.yml`，放在组织密钥仓 `DuskyKite/secrets`。密钥文件若声明了 `allow_images`，`imports` 必须写在 `tencentcom/git-sync` 插件任务上，不能写在流水线层，否则会报「只能在插件任务引用」。`allow_events` 必须写成完整事件名（如 `"crontab: 0 */2 * * *"`），只写 `crontab` 对不上。CNB 没有关闭 Issue / PR 的开关，简介写明镜像即可。
+密钥不写进 `.cnb.yml`，放在组织密钥仓 `duskykite/secrets`。密钥文件若声明了 `allow_images`，`imports` 必须写在 `tencentcom/git-sync` 插件任务上，不能写在流水线层，否则会报「只能在插件任务引用」。`allow_events` 必须写成完整事件名（如 `"crontab: 0 */2 * * *"`），只写 `crontab` 对不上。CNB 没有关闭 Issue / PR 的开关，简介写明镜像即可。
 
 ### 镜像平台的发行版
 
@@ -192,7 +192,7 @@ gh repo create duskykitecn/static --public --add-readme --description "DuskyKite
 **CNB 镜像**
 
 - 仓在组织下；首次 `--mirror` 灌入后走 `.cnb.yml` git-sync。
-- 密钥在 `DuskyKite/secrets`，由 `.cnb.yml` 的 `imports` 注入；简介标明镜像。
+- 密钥在 `duskykite/secrets`，由 `.cnb.yml` 的 `imports` 注入；简介标明镜像。
 - CNB 关不掉 Issue / PR，简介写明即可。
 
 **不必做**
@@ -208,7 +208,7 @@ gh repo create duskykitecn/static --public --add-readme --description "DuskyKite
 ```bash
 git remote set-url --add --push origin git@github.com:duskykitecn/interactive-questionnaire.git
 git remote set-url --add --push origin git@gitee.com:duskykite/interactive-questionnaire.git
-git remote set-url --add --push origin https://cnb.cool/DuskyKite/interactive-questionnaire.git
+git remote set-url --add --push origin https://cnb.cool/duskykite/interactive-questionnaire.git
 git push && git push origin --tags
 ```
 

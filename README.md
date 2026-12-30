@@ -139,7 +139,7 @@ Repositories:
 
 - GitHub (canonical): https://github.com/duskykitecn/interactive-questionnaire
 - Gitee (mirror): https://gitee.com/duskykite/interactive-questionnaire
-- CNB (mirror): https://cnb.cool/DuskyKite/interactive-questionnaire
+- CNB (mirror): https://cnb.cool/duskykite/interactive-questionnaire
 
 ## License
 

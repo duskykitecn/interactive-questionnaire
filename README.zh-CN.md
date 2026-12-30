@@ -139,7 +139,7 @@ python scripts/package.py 1.2.0    # 或显式指定
 
 - GitHub（主库）：https://github.com/duskykitecn/interactive-questionnaire
 - Gitee（镜像）：https://gitee.com/duskykite/interactive-questionnaire
-- CNB（镜像）：https://cnb.cool/DuskyKite/interactive-questionnaire
+- CNB（镜像）：https://cnb.cool/duskykite/interactive-questionnaire
 
 ## 许可证
 

@@ -47,6 +47,6 @@ jobs:
           CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
         run: |
           # CNB 走 HTTPS 令牌认证：用户名固定为 cnb，密码为访问令牌
-          git remote add cnb "https://cnb:${CNB_TOKEN}@cnb.cool/DuskyKite/interactive-questionnaire.git"
+          git remote add cnb "https://cnb:${CNB_TOKEN}@cnb.cool/duskykite/interactive-questionnaire.git"
           git push cnb 'refs/remotes/origin/*:refs/heads/*' --force
           git push cnb --tags --force
